@@ -29,6 +29,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.ArrayList;
@@ -53,9 +54,10 @@ public class PotionStrawHandler extends StrawHandlerBase {
     }
 
     @Override
-    public void onDrink(Level world, BlockPos pos, Fluid stack, Player player, boolean fromFluidContainer) {
+    public int onDrink(Level world, BlockPos pos, Player player, IFluidHandler handler) {
         for (Triple<MobEffect, Integer, Integer> triple : potions) {
             player.addEffect(new MobEffectInstance(triple.getA(), triple.getB(), triple.getC()));
         }
+        return getMinAmount();
     }
 }

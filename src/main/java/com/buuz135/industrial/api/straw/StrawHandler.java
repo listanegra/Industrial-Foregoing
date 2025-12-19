@@ -27,6 +27,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -35,9 +36,13 @@ import javax.annotation.ParametersAreNonnullByDefault;
 public abstract class StrawHandler {
     public abstract boolean validFluid(Fluid stack);
 
-    public abstract void onDrink(Level world, BlockPos pos, Fluid stack, Player player, boolean fromFluidContainer);
+    public abstract int onDrink(Level world, BlockPos pos, Player player, IFluidHandler handler);
 
     public int getPriority() {
         return 0;
+    }
+
+    public int getMinAmount() {
+        return 1000;
     }
 }

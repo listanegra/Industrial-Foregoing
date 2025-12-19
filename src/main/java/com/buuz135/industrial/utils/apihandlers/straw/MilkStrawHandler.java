@@ -29,6 +29,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -39,7 +40,8 @@ public class MilkStrawHandler extends StrawHandlerBase {
     }
 
     @Override
-    public void onDrink(Level world, BlockPos pos, Fluid stack, Player player, boolean fromFluidContainer) {
+    public int onDrink(Level world, BlockPos pos, Player player, IFluidHandler handler) {
         player.curePotionEffects(new ItemStack(Items.MILK_BUCKET));
+        return getMinAmount();
     }
 }

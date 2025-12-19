@@ -32,6 +32,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -43,7 +44,7 @@ public class WaterStrawHandler extends StrawHandlerBase {
     }
 
     @Override
-    public void onDrink(Level world, BlockPos pos, Fluid stack, Player player, boolean fromFluidContainer) {
+    public int onDrink(Level world, BlockPos pos, Player player, IFluidHandler handler) {
         player.clearFire();
         CompoundTag tag = player.getPersistentData();
         if (tag.contains("lavaDrink") && world.getGameTime() - tag.getLong("lavaDrink") < 120) { //6 Seconds to drink water after drinking lava to create obsidian
@@ -51,6 +52,7 @@ public class WaterStrawHandler extends StrawHandlerBase {
             tag.putLong("lavaDrink", 0);
             world.playSound(null, player.blockPosition().getX(), player.blockPosition().getY(), player.blockPosition().getZ(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 1.5F, world.random.nextFloat() * 0.1F + 0.9F);
         }
+        return getMinAmount();
     }
 
 }

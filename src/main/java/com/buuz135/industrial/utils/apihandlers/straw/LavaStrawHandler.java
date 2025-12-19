@@ -29,6 +29,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -39,10 +40,11 @@ public class LavaStrawHandler extends StrawHandlerBase {
     }
 
     @Override
-    public void onDrink(Level world, BlockPos pos, Fluid stack, Player player, boolean fromFluidContainer) {
+    public int onDrink(Level world, BlockPos pos, Player player, IFluidHandler handler) {
         player.hurt(DamageSource.LAVA, 7);
         player.setSecondsOnFire(30);
         CompoundTag tag = player.getPersistentData();
         tag.putLong("lavaDrink", world.getGameTime());
+        return getMinAmount();
     }
 }
